@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darija Translator</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header>
+  <img src="icons/icon128.png" alt="">
+  <div><h1>Darija Translator</h1><p>Into Moroccan Arabic</p></div>
+  <button id="openSettings" class="icon" aria-label="Settings" title="Settings"><svg><use href="#i-settings"/></svg></button>
+</header>
+
+<main>
+  <div class="langs">
+    <div class="lang"><label for="source">From</label>
+      <select id="source"><option>English</option><option>French</option><option>Spanish</option></select>
+    </div>
+    <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    <div class="lang"><span>To</span><strong>Moroccan Darija</strong></div>
+  </div>
+
+  <section class="pane">
+    <label for="text" class="sr">Text to translate</label>
+    <textarea id="text" rows="5" dir="auto" placeholder="Type, dictate, or select text on a page"></textarea>
+    <div class="bar">
+      <button id="mic" class="ghost" aria-pressed="false"><svg><use href="#i-mic"/></svg><span>Dictate</span></button>
+      <span id="count" class="end"></span>
+      <button id="clear" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <button id="translate" class="primary"><span>Translate</span><kbd>Ctrl ↵</kbd></button>
+  <p id="status" role="status"></p>
+
+  <section class="pane output" aria-label="Translation">
+    <h2><span>Translation</span><span id="done" role="status"></span></h2>
+    <div class="body">
+      <div id="empty"><b lang="ar" dir="rtl">الدارجة</b>Your translation will appear here.</div>
+      <div id="loading" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="result" dir="rtl" lang="ar" aria-live="polite"></div>
+    </div>
+    <div class="bar">
+      <button id="speak" class="ghost" disabled><svg><use href="#i-sound"/></svg><span>Read aloud</span></button>
+      <button id="copy" class="ghost end" disabled><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+    </div>
+  </section>
+
+  <details id="settings">
+    <summary>Connection settings</summary>
+    <label class="field">Endpoint URL<input id="url" spellcheck="false"></label>
+    <label class="field">Username<input id="user" autocomplete="off" spellcheck="false"></label>
+    <label class="field">Password<input id="pass" type="password"></label>
+    <p class="hint">The password is cleared when Chrome closes.</p>
+  </details>
+</main>
+<script src="sidepanel.js"></script>
+</body>
+</html>

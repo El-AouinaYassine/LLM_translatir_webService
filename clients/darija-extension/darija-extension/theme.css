@@ -1,0 +1,29 @@
+/* Design tokens: Majorelle indigo, saffron, warm paper */
+:root {
+  color-scheme: light dark;
+  --bg: #f5f2ec; --surface: #fffdf9; --sunken: #ede9e0;
+  --ink: #1c1d2b; --muted: #5d5f70;
+  --line: #ddd8cc; --line-strong: #858275;
+  --primary: #2b3a9b; --primary-hover: #222f82; --on-primary: #ffffff;
+  --accent: #d38d17; --danger: #a22f1d; --danger-bg: #fbeae6; --success: #1f6b45;
+  --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, Ubuntu, Cantarell, sans-serif;
+  --font-ar: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", "Noto Sans Arabic", serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --r1: 6px; --r2: 10px;
+  --shadow: 0 1px 2px rgb(28 29 43 / .06), 0 4px 14px rgb(28 29 43 / .05);
+  --ease: 140ms ease;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131c; --surface: #1b1d29; --sunken: #232635;
+    --ink: #eceae3; --muted: #a8aabb;
+    --line: #2f3244; --line-strong: #6d728f;
+    --primary: #9daaff; --primary-hover: #b6c0ff; --on-primary: #12131c;
+    --accent: #e9ac45; --danger: #ff9d8c; --danger-bg: #3a2022; --success: #7fd1a4;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
